@@ -3,9 +3,11 @@
 ## 1. Создать виртуальное окружение 
 ### Windows
 python -m venv venv
+
 venv\Scripts\activate
 ### Linux / Mac
 python3 -m venv venv
+
 source venv/bin/activate
 
 ## 2. Установить зависимости
