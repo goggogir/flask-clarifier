@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeCoded</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/twemoji.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <nav>
+            <div class="logo"><img src="{{ url_for('static', filename='img/lightning_green.png') }}" alt="logo"> DeCoded</div>
+            <div class="nav-links">
+                <a href="#">Главная</a>
+                <a href="#faq">FAQ</a>
+            </div>
+            <a class="try-btn" href="#form">Попробовать</a>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-text">
+                <div class="badge">Активно</div>
+                <h1>Объясняем сложное на пальцах</h1>
+                <p>Ввел текст — получил суть. Наш бот разбирает сложные концепции
+                    на простые примеры и адаптирует объяснение под ваш запрос.</p>
+                <a class="btn" href="#form">Попробовать</a>
+            </div>
+            <img src="{{ url_for('static', filename='img/brain.png') }}" alt="brain">
+        </section>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <h2>Разжуем любую тему</h2>
+            <p>
+                Меняя подход к обучению, мы помогаем новому поколению
+                понимать сложные технологии через живые аналогии.
+            </p>
+
+            <div class="chat-area" id="form">
+                <img class="chat-icon" src="{{ url_for('static', filename='img/robot.png') }}" alt="robot">
+                <div class="explain-box">
+
+                    <div class="mode-buttons" id="modeButtons">
+                        <div class="mode" data-value="👵 Как бабушка">👵 Как бабушка</div>
+                        <div class="mode" data-value="😂 Как мем">😂 Как мем</div>
+                        <div class="mode" data-value="🎮 Как RPG">🎮 Как RPG</div>
+                        <div class="mode" data-value="🍔 Через еду">🍔 Через еду</div>
+                        <div class="mode" data-value="🧒 Как ребёнку">🧒 Как ребёнку</div>
+                        <div class="mode" data-value="📚 Как профессор">📚 Как профессор</div>
+                    </div>
+
+                    <!-- История чата -->
+                    <div class="chat-history">
+                        <h3>История чата</h3>
+                        <div class="chat-messages">
+                            {% for msg in messages %}
+                                {% if msg.role == 'user' %}
+                                    <div class="message user">
+                                        <strong>Вы:</strong> {{ msg.content }}
+                                    </div>
+                                {% elif msg.role == 'assistant' %}
+                                    <div class="message assistant">
+                                        <strong>Бот:</strong> {{ msg.content|safe }}
+                                    </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Форма ввода снизу -->
+                    <form method="post" action="/#form" class="input" style="margin-top:10px;">
+                        <input name="topic" placeholder="Задавай свой вопрос" required>
+                        <select name="mode" id="modeSelect" required style="display:none;">
+                            <option value="👵 Как бабушка">👵 Как бабушка</option>
+                            <option value="😂 Как мем">😂 Как мем</option>
+                            <option value="🎮 Как RPG">🎮 Как RPG</option>
+                            <option value="🍔 Через еду">🍔 Через еду</option>
+                            <option value="🧒 Как ребёнку">🧒 Как ребёнку</option>
+                            <option value="📚 Как профессор">📚 Как профессор</option>
+                        </select>
+                        <button class="btn" type="submit">➜</button>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section" id="faq">
+        <div class="container">
+            <h2>Получите ответ на свой вопрос</h2>
+            <p>
+                Здесь мы собрали список самых задаваемых вопросов.
+            </p>
+            <div class="faq">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Что это за бот и чем отличается от ChatGPT?
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Это бот, который объясняет сложные темы через аналогии и игровые стили.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Как это работает?
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Введите тему, выберите стиль объяснения и получите понятный ответ.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Это для студентов или взрослых?
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Подходит для всех — от школьников до взрослых.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo"><img src="{{ url_for('static', filename='img/lightning_green.png') }}" alt="logo"> DeCoded</div>
+                </div>
+                <div>
+                    <div class="footer-title">Ссылки</div>
+                    <div class="footer-links">
+                        <a href="#">Главная</a>
+                        <a href="#form">Попробовать</a>
+                    </div>
+                </div>
+                <div>
+                    <div class="footer-title">Помощь</div>
+                    <div class="footer-links">
+                        <a href="#">Поддержка</a>
+                        <a href="#faq">FAQ</a>
+                    </div>
+                </div>
+                <div>
+                    <div class="footer-title">Соц. сети</div>
+                    <div class="footer-links">
+                        <a href="#">Telegram</a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2026 DeCoded
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll(".faq-item").forEach(item => {
+            item.addEventListener("click", () => {
+                let answer = item.querySelector(".faq-answer");
+                answer.style.display = answer.style.display === "block" ? "none" : "block";
+            });
+        });
+
+        // режимы выбора (кнопки вне формы)
+        const modes = document.querySelectorAll('#modeButtons .mode');
+        const select = document.getElementById('modeSelect');
+        modes.forEach(btn => {
+            btn.addEventListener('click', () => {
+                modes.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                select.value = btn.getAttribute('data-value');
+            });
+        });
+        // по умолчанию выбираем первый
+        if (modes.length > 0) {
+            modes[0].classList.add('active');
+            select.value = modes[0].getAttribute('data-value');
+        }
+
+        twemoji.parse(document.body, {
+            folder: 'svg',
+            ext: '.svg'
+        });
+    </script>
+</body>
+</html>
