@@ -29,6 +29,6 @@ flask_app/
 ├── .env.example
 │
 ├── templates/
-│   └── index.html
+│ └── index.html
 │
 └── static/
