@@ -19,6 +19,7 @@ python app.py
 http://127.0.0.1:5000
 
 ## Структура проекта
+```
 flask_app/
 │
 ├── app.py
@@ -29,6 +30,7 @@ flask_app/
 ├── .env.example
 │
 ├── templates/
-│ └── index.html
+│   └── index.html
 │
 └── static/
+```
