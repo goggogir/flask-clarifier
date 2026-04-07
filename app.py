@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 app = Flask(__name__)
-# app.secret_key = 'your_secret_key_here'  # Для сессий
+app.secret_key = os.getenv("FLASK_SECRET_KEY")
 
 # DeepSeek через ChatAnywhere
 DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY") 
