@@ -2,23 +2,23 @@
 
 ## 1. Создать виртуальное окружение 
 ### Windows
-python -m venv venv
+`python -m venv venv`
 
-venv\Scripts\activate
+`venv\Scripts\activate`
 
 ### Linux / Mac
-python3 -m venv venv
+`python3 -m venv venv`
 
-source venv/bin/activate
+`source venv/bin/activate`
 
 ## 2. Установить зависимости
-pip install -r requirements.txt
+`pip install -r requirements.txt`
 
 ## 3. Создание .env
-Создать файл .env, структуру взять из файла .env.example. Указать api_key
+Создать файл .env, структуру взять из файла .env.example. Указать secret_key, api_key 
 
 ## 4. Запустить сервер
-python app.py
+`python app.py`
 http://127.0.0.1:5000
 
 ## Структура проекта
